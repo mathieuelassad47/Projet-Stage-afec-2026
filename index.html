@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> StudioStreet.org | la radio street </title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="logo">
+                STUDIO<span>STREET</span>LIVE<span class="dot">.org</span>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="#direct" class="active">Live</a></li>
+                
+                <li class="dropdown">
+                    <a href="#">Replay ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#">Le Morning Street </a></li>
+                        <li><a href="#">La Street Studio Party </a></li>
+                        <li><a href="#">Interviews Street </a></li>
+                    </ul>
+                </li>
+
+                <li class="dropdown">
+                    <a href="#">Programmes ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#">La semaine Street </a></li>
+                        <li> <a href="#">Lundi</a></li>
+                        <li> <a href="#">Mardi</a></li>
+                        <li> <a href="#">Mercredi</a></li>
+                        <li> <a href="#">Jeudi</a></li>
+                        <li> <a href="#">Vendredi</a></li>
+                        <li><a href="#">Week end Street </a></li>
+                    </ul>
+                </li>
+                <li><a href="#A propos"> A propos ! </a></li>
+            </ul>
+
+            <a href="#" class="cta-button agenda-btn"> Evenement Studio Street</a>
+        </nav>
+    </header>
+
+    <div class="program-marquee">
+        <div class="marquee-content">
+            6h-10h : Street Morning | LUNDIS AUX VENDREDIS 
+            12h-14h : Street Lunch Vibes | LA SEMAINE ET LE WEEK END NON STOP 
+            14h-18h : Street Afternoon Groove | LA SEMAINE ET LE WEEK END NON STOP
+            18h-22h : Street Evening Sessions | VENDREDI ET SAMEDI SOIR 
+            22h-2h : Street Night Beats | VENDREDI ET SAMEDI NUIT
+        </div>
+    </div>
+
+    <section class="live-banner superposed" id="direct">
+        <div class="banner-dark-overlay"></div>
+        
+        <img src="fond_web_radio.png" alt="Ambiance Studio SRL" class="banner-bg-image">
+
+        <div class="banner-content">
+            <div class="onair-wrapper">
+                <input type="checkbox" id="live-toggle" hidden>
+                <label for="live-toggle" class="onair-sign">
+                    <span class="dot-indicator"></span>
+                    EN LIVE 
+                </label>
+            </div>
+            
+            <h1 class="banner-title glow-title">Studio <span>Street</span></h1> 
+            <p class="banner-subtitle"> Street DIRECT !</p>
+            <p class="banner-subsubtitle">VOTRE DOSE DE STREET EN DIRECT</p>
+        </div>
+    </section>
+
+    <main class="main-content">
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 StudioStreet.org - Projet Stage Afec 2026 </p>
+    </footer>
+
+    <div class="audio-player-bar">
+        <div class="progress-container">
+            <div class="progress-bar" id="audio-progress"></div>
+        </div>
+        
+        <div class="player-controls">
+            <div class="main-player-row">
+                <div class="now-playing">
+                    <div class="album-art">
+                        <img src="assets/img/default-cover.jpg" id="current-cover" alt="Cover">
+                    </div>
+                    <div class="track-meta">
+                        <span class="track-artist">STREET RADIO</span>
+                        <span class="track-title">Live Mix - Bassline Sessions</span>
+                    </div>
+                </div>
+
+                <div class="main-buttons">
+                    <button id="prev-btn" class="ctrl-btn">⏮</button>
+                    <button id="play-pause-btn" class="play-main">PLAY</button>
+                    <button id="next-btn" class="ctrl-btn">⏭</button>
+                </div>
+                
+                <div style="width: 200px;" class="desktop-only-spacer"></div> 
+            </div>
+
+            <div class="volume-box">
+                <span class="volume-icon">🔊</span>
+                <input type="range" id="volume-slider" min="0" max="100" value="80">
+            </div>
+        </div>
+        
+        <audio id="main-audio-element" src=""></audio>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>

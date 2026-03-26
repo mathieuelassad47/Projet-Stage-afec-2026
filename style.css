@@ -1,0 +1,254 @@
+/* ========================
+   VARIABLES & BASES 
+   =======================*/
+:root {
+    --bg-black: #000000;
+    --card-bg: #121212; 
+    --street-red: #078dfc; 
+    --pioneer-red: #ff0000; 
+    --neon-blue: #00f2ff; 
+    --text-white: #ffffff;
+    --text-dim: #a0a0a0;
+    --font-main: 'Inter', Arial, sans-serif;
+}
+
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+
+body {
+    background-color: var(--bg-black);
+    color: var(--text-white);
+    font-family: var(--font-main);
+    line-height: 1.6;
+    padding-bottom: 140px; 
+}
+
+/* =========================
+   HEADER & NAVIGATION
+   ========================= */
+.main-header {
+    background-color: var(--bg-black);
+    padding: 1.5rem 5%;
+    border-bottom: 1px solid #333;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+.logo span { color: var(--street-red); }
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-white);
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-links li a.active {
+    color: var(--street-red);
+    border-bottom: 3px solid var(--street-red); 
+    padding-bottom: 5px;
+}
+
+/* DROPDOWNS */
+.nav-links li.dropdown { position: relative; }
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #000000;
+    min-width: 200px;
+    list-style: none;
+    padding: 0;
+    border-top: 2px solid var(--street-red);
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.5);
+    z-index: 1000;
+}
+
+.dropdown-menu li a {
+    color: #ffffff !important;
+    padding: 12px 20px;
+    display: block;
+    font-size: 0.9rem;
+}
+
+.dropdown-menu li a:hover {
+    background-color: var(--street-red);
+}
+
+.dropdown:hover .dropdown-menu { display: block; }
+
+.cta-button {
+    background-color: var(--street-red);
+    color: white;
+    text-decoration: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 5px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* ==========================================================================
+   BANNIÈRE & ON AIR
+   ========================================================================== */
+.live-banner.superposed {
+    position: relative; 
+    display: flex;
+    align-items: center;
+    justify-content: center; 
+    min-height: 500px; 
+    background-color: var(--bg-black);
+    overflow: hidden;
+    border-bottom: 2px solid var(--street-red);
+}
+
+.banner-bg-image {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    object-fit: cover; 
+    opacity: 0.8; 
+    z-index: 1; 
+}
+
+.banner-dark-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(0deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.9) 100%);
+    z-index: 2; 
+}
+
+.banner-content {
+    position: relative; 
+    z-index: 3; 
+    text-align: center; 
+}
+
+.glow-title {
+    font-size: 3rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--text-white);
+    text-shadow: 0 0 10px var(--neon-blue), 
+                 0 0 20px var(--neon-blue),
+                 0 0 30px rgba(0, 242, 255, 0.4);
+}
+
+.glow-title span { color: var(--neon-blue); }
+
+.banner-subtitle { 
+    color: var(--street-red); 
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px rgba(255,0,0,1); 
+    margin-bottom: 10px;
+}
+
+.onair-sign {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 20px;
+    border: 1px solid rgba(255,255,255,0.2); 
+    border-radius: 4px;
+    color: rgba(255,255,255,0.7); 
+    font-weight: 700;
+    cursor: pointer;
+    background: rgba(18, 18, 18, 0.4); 
+    backdrop-filter: blur(5px); 
+    margin-bottom: 2rem;
+}
+
+#live-toggle:checked + .onair-sign {
+    background: var(--street-red);
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
+    color: white;
+}
+
+/* ==========================================================================
+   MARQUEE 
+   ========================================================================== */
+.program-marquee {
+    background-color: var(--card-bg);
+    padding: 1rem 0;
+    border-bottom: 2px solid var(--street-red);
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.marquee-content {
+    display: inline-block;
+    color: var(--street-red);
+    font-weight: bold;
+    font-size: 1.2rem;
+    animation: marquee 30s linear infinite;
+}
+
+@keyframes marquee {
+    from { transform: translateX(100%); }
+    to { transform: translateX(-100%); }
+}
+
+/* ==========================================================================
+   LECTEUR AUDIO 
+   ========================================================================== */
+.audio-player-bar {
+    position: fixed;
+    bottom: 0; left: 0; width: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid #333;
+    z-index: 9999;
+}
+
+.player-controls { padding: 15px 5%; }
+
+.main-player-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.play-main {
+    background: var(--street-red);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+.ctrl-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    margin: 0 10px;
+}
+
+.now-playing { display: flex; align-items: center; gap: 15px; }
+.album-art img { width: 50px; height: 50px; border-radius: 4px; }
+.track-meta { display: flex; flex-direction: column; }
+.track-artist { font-size: 0.8rem; color: var(--street-red); font-weight: bold; }
